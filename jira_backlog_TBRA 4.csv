@@ -1,0 +1,128 @@
+Issue ID,Summary,Issue Type,Description,Priority,Labels,Story Points,Parent/Epic,Parent ID
+1,"WBS 1.0 & 2.0 - Project Governance, Requirements & Design",Epic,"Epic covering project management, charter, SRS, use cases and SDS.",High,WBS-1.0-2.0,,,
+2,"WBS 3.0 - Supabase Backend, Authentication & Database",Epic,"Epic covering Supabase Auth, 3NF schema, Row Level Security, SQL functions and storage.",High,WBS-3.0,,,
+3,"WBS 4.1 - Customer Storefront, Catalogue & Search",Epic,"Epic covering category browsing, product detail, search, filters and size guide.",High,WBS-4.1,,,
+4,"WBS 4.2 - Persistent Shopping Cart, Checkout & Payments",Epic,"Epic covering cart, checkout, local payment methods, order confirmation and tracking.",High,WBS-4.2,,,
+5,WBS 4.3 - Bespoke Couture Requests & Customer Engagement,Epic,"Epic covering bespoke form, WhatsApp contact and moderated reviews.",High,WBS-4.3,,,
+6,WBS 5.0 - Admin & Atelier Staff Operations,Epic,"Epic covering admin catalogue, staff order processing, reports and audit log.",High,WBS-5.0,,,
+7,"WBS 6.0 & 7.0 - Content/SEO, Quality Assurance & Release",Epic,"Epic covering content pages, SEO, testing, UAT, deployment and handover.",High,WBS-6.0-7.0,,,
+8,"Finalize Project Charter, 4-Level WBS & 14-Week Solo Schedule Baseline",Story,"As a project manager, I want an approved charter, 4-level WBS and schedule baseline so that scope, time and cost are controlled from the first week.
+
+Acceptance Criteria:
+- Charter contains all required sections
+- WBS follows the 100% rule
+- Baseline shows a 14-week critical path",High,"WBS-1.1,WBS-1.2,Planning,Sprint-1",5,"WBS 1.0 & 2.0 - Project Governance, Requirements & Design",1
+9,"Specify IEEE 29148 SRS, Use Cases (UC-01..UC-05) & IEEE 1016 3NF Database Design",Story,"As a developer, I want a reviewed SRS, use cases and database design so that I build exactly what the client agreed.
+
+Acceptance Criteria:
+- 19 FR and 9 NFR are uniquely numbered
+- 5 use cases have alternate flows
+- Schema is in 3NF",High,"WBS-2.1,WBS-2.2,WBS-2.3,SRS,SDS,Sprint-1",8,"WBS 1.0 & 2.0 - Project Governance, Requirements & Design",1
+10,User Registration with Email/Phone OTP Verification (FR-01),Story,"As a visitor, I want to register with email or phone and verify with a one-time code so that I can place orders securely.
+
+Acceptance Criteria:
+- Valid OTP creates a verified account
+- Wrong or expired OTP is rejected
+- Duplicate email is blocked",High,"WBS-3.1,FR-01,Sprint-2",5,"WBS 3.0 - Supabase Backend, Authentication & Database",2
+11,"Login, Logout, Password Reset & Address Book (FR-02)",Story,"As a registered customer, I want to log in, reset my password and save addresses so that I can check out quickly.
+
+Acceptance Criteria:
+- Login and logout work with session refresh
+- Reset email link expires
+- Up to 5 addresses can be saved",High,"WBS-3.1,FR-02,Sprint-2",5,"WBS 3.0 - Supabase Backend, Authentication & Database",2
+12,"Configure 3NF Tables, Row Level Security (RLS) & Role-Escalation Trigger",Story,"As a brand owner, I want database access restricted by role so that customers only see their own orders and data.
+
+Acceptance Criteria:
+- RLS enabled on every table
+- Customer cannot change own role
+- Only admin writes catalogue",Highest,"WBS-3.2,Security,RLS,NFR-03,Sprint-1",8,"WBS 3.0 - Supabase Backend, Authentication & Database",2
+13,Implement Transactional place_order() RPC & Product Image Storage CDN,Story,"As a customer, I want my order to be created in one safe transaction so that prices and stock are always correct.
+
+Acceptance Criteria:
+- Order, items, payment and shipment created atomically
+- Insufficient stock rolls everything back
+- Totals computed on the server",Highest,"WBS-3.3,WBS-3.4,PostgreSQL-RPC,Storage,Sprint-2",13,"WBS 3.0 - Supabase Backend, Authentication & Database",2
+14,Browse Catalogue by Category with Product Detail Page (FR-03),Story,"As a shopper, I want to browse Pret, Couture, Lawn and Shawls with images and fabric details so that I can choose a garment confidently.
+
+Acceptance Criteria:
+- Category pages list active products
+- Product page shows price, fabric and care
+- Pages load under 3 s on 4G",High,"WBS-4.1,FR-03,Catalogue,Sprint-2",5,"WBS 4.1 - Customer Storefront, Catalogue & Search",3
+15,"Search, Multi-Attribute Filter & Sort Products (FR-04)",Story,"As a shopper, I want to search and filter by size, colour, fabric and price so that I find suitable items fast.
+
+Acceptance Criteria:
+- Search is case-insensitive
+- Filters combine with AND
+- Empty result shows a helpful message",High,"WBS-4.1,FR-04,Search-Filter,Sprint-2",8,"WBS 4.1 - Customer Storefront, Catalogue & Search",3
+16,"Interactive Size Guide, Per-Size Stock Indicator & Zoomable Image Gallery (FR-05)",Story,"As a shopper, I want a size guide, stock per size and image zoom so that I order the right size and see fabric detail.
+
+Acceptance Criteria:
+- Size guide opens from product page
+- Out-of-stock sizes are disabled
+- Images zoom on tap and hover",Medium,"WBS-4.1,FR-05,Product-Detail,Sprint-3",5,"WBS 4.1 - Customer Storefront, Catalogue & Search",3
+17,Persistent Shopping Cart with Quantity & Variant Management (FR-06),Story,"As a shopper, I want a cart that keeps my items and sizes so that I can return later and complete my order.
+
+Acceptance Criteria:
+- Add, update and remove items
+- Cart persists after refresh and login
+- Quantity limited by stock",High,"WBS-4.2,FR-06,Cart,Sprint-3",8,"WBS 4.2 - Persistent Shopping Cart, Checkout & Payments",4
+18,Streamlined Checkout with City-Based Delivery Fees & Coupon Validation (FR-07),Story,"As a customer, I want a short checkout with city-based delivery charge and coupons so that I know the exact total before paying.
+
+Acceptance Criteria:
+- Checkout is at most 5 steps
+- Delivery fee comes from delivery_rates
+- Invalid coupons show a clear reason",High,"WBS-4.2,FR-07,Checkout,NFR-04,Sprint-3",8,"WBS 4.2 - Persistent Shopping Cart, Checkout & Payments",4
+19,"Local Payment Methods: COD, JazzCash/Easypaisa Sandbox & Bank Transfer Proof (FR-08)",Story,"As a customer, I want to pay by COD, wallet or bank transfer so that I can use the method I trust.
+
+Acceptance Criteria:
+- COD creates a pending payment
+- Sandbox wallet success marks paid
+- Bank proof upload accepts JPG/PNG/PDF up to 5 MB",High,"WBS-4.2,FR-08,Payments,UC-01,Sprint-4",13,"WBS 4.2 - Persistent Shopping Cart, Checkout & Payments",4
+20,"Order Confirmation Number, Downloadable PDF Invoice & Live Status Timeline (FR-09, FR-10)",Story,"As a customer, I want an order number, PDF invoice and status timeline so that I can track my order without contacting the shop.
+
+Acceptance Criteria:
+- Order number shown and emailed
+- Invoice PDF downloads
+- Timeline shows each status with date",High,"WBS-4.2,FR-09,FR-10,UC-04,Sprint-4",8,"WBS 4.2 - Persistent Shopping Cart, Checkout & Payments",4
+21,Submit Made-to-Measure Bespoke Couture Request with Reference Uploads (FR-14),Story,"As a customer, I want to submit measurements and reference images for bespoke couture so that the atelier can send me a quote.
+
+Acceptance Criteria:
+- Form validates all measurements
+- Up to 5 reference images upload
+- Request appears for admin with status",Medium,"WBS-4.3,FR-14,Bespoke,UC-05,Sprint-5",8,WBS 4.3 - Bespoke Couture Requests & Customer Engagement,5
+22,"One-Tap WhatsApp Concierge Button & Moderated Product Reviews (FR-15, FR-16)",Story,"As a customer, I want a WhatsApp contact button and product reviews so that I can ask questions and read trusted feedback.
+
+Acceptance Criteria:
+- WhatsApp button opens a pre-filled chat
+- Reviews show only after admin approval
+- Only buyers can review",Medium,"WBS-4.3,FR-15,FR-16,Engagement,Sprint-5",5,WBS 4.3 - Bespoke Couture Requests & Customer Engagement,5
+23,"Admin Product, Variant, Image & Stock Management (FR-11)",Story,"As a brand owner, I want to add, edit and delete products, variants, images and stock so that I manage the catalogue without a developer.
+
+Acceptance Criteria:
+- CRUD works for products and variants
+- Image upload shows on storefront
+- Validation blocks missing price or image",High,"WBS-5.1,FR-11,Admin,UC-02,Sprint-4",8,WBS 5.0 - Admin & Atelier Staff Operations,6
+24,"Staff Order Processing, Packing Slips & Courier Tracking (FR-12)",Story,"As a staff member, I want to filter orders, print packing slips and record courier tracking so that orders are dispatched correctly.
+
+Acceptance Criteria:
+- Orders filter by status and date
+- Packing slip prints
+- Tracking number visible to customer",High,"WBS-5.2,FR-12,Orders,UC-03,Sprint-5",8,WBS 5.0 - Admin & Atelier Staff Operations,6
+25,"Sales/Stock/Customer Reports with CSV Export & Admin Audit Log (FR-13, FR-19)",Story,"As a brand owner, I want reports with CSV export and an audit trail so that I can review sales and track admin actions.
+
+Acceptance Criteria:
+- Reports filter by date range
+- CSV export opens in Excel
+- Every admin write creates an audit row",Medium,"WBS-5.3,FR-13,FR-19,Reports,Sprint-5",8,WBS 5.0 - Admin & Atelier Staff Operations,6
+26,"Homepage Banners, Lookbook, Policy Pages & SEO Meta/Sitemap (FR-17, FR-18)",Story,"As a brand owner, I want editable banners and policy pages with SEO tags so that the store looks current and ranks in search.
+
+Acceptance Criteria:
+- Banners editable by admin
+- Policy pages published
+- Sitemap.xml and meta tags generated",Medium,"WBS-6.1,WBS-6.2,FR-17,FR-18,Content-SEO,Sprint-4",5,"WBS 6.0 & 7.0 - Content/SEO, Quality Assurance & Release",7
+27,"System, Security & Performance Testing, UAT, Deployment & Handover (NFR-01..09)",Story,"As a product owner, I want a tested, deployed system with documentation so that I can accept the release and run the store.
+
+Acceptance Criteria:
+- No open Critical or High defects
+- LCP under 3 s and 200 users load test pass
+- UAT signed and handover guide delivered",High,"WBS-7.2,WBS-7.3,WBS-7.4,Quality,UAT,Deployment,Sprint-6",13,"WBS 6.0 & 7.0 - Content/SEO, Quality Assurance & Release",7
